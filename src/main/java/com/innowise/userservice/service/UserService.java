@@ -127,4 +127,12 @@ public class UserService {
 
         userRepository.updateActiveStatus(userId, active);
     }
+
+    @Transactional(readOnly = true)
+    public UserListResponseDto getUserByEmail(String email) {
+        User user = userRepository.findByEmailAndActiveTrue(email)
+                .orElseThrow(() -> new UserNotFoundException(email));
+
+        return userMapper.toListDto(user);
+    }
 }

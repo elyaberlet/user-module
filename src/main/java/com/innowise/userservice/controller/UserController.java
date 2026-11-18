@@ -115,4 +115,12 @@ public class UserController {
 
         return ResponseEntity.ok(userService.updateUser(userId, request));
     }
+
+    @GetMapping("/email/{email}")
+    @PreAuthorize("hasRole('SERVICE')")
+    public ResponseEntity<UserListResponseDto> getUserByEmail(
+            @PathVariable String email) {
+
+        return ResponseEntity.ok(userService.getUserByEmail(email));
+    }
 }

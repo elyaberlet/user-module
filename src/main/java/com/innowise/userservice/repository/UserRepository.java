@@ -16,6 +16,8 @@ public interface UserRepository extends JpaRepository<User, Long>, JpaSpecificat
 
     boolean existsByEmail(String email);
 
+    Optional<User> findByEmailAndActiveTrue(String email);
+
     @EntityGraph(attributePaths = "paymentCards")
     @Query("select u from User u where u.id = :id and u.active = true")
     Optional<User> findActiveWithCardsById(@Param("id") Long id);
